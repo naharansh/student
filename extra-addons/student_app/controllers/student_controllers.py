@@ -2,7 +2,7 @@ from odoo import http
 from odoo.http import Response,request
 import json
 class StudentController(http.Controller):
-
+    # insert the data into the database
     @http.route('/students', type='http', auth='public', methods=['POST'], csrf=False)
     def create_student(self, **kwargs):
         try:
@@ -27,6 +27,7 @@ class StudentController(http.Controller):
                 content_type='application/json',
                 status=400
             )
+        #find all data from the database
     @http.route('/student', type='http',auth='public',method=['GET'],csrf=False)
     def list_student(self,**kwargs):
         try:
@@ -47,6 +48,7 @@ class StudentController(http.Controller):
                 content_type='application/json',
                 status=400
             )
+        #findt the data by the id
     @http.route('/student/<int:student_id>',type='http',auth='public',method=['GET'],csrf=False)
     def Student_list(self,student_id,**kwargs):
         try :
@@ -63,6 +65,7 @@ class StudentController(http.Controller):
             return Response(json.dumps(data),content_type='application/json')
         except Exception as e :
             return Response(str(e),content_type='application/json',status=400)
+        # delete the data from the database
     @http.route('/removeStudent/<int:student_id>',type='http',auth='public',method=['DELETE'],csrf=False)
     def Delete_student(self,student_id,**kwargs) :
         try :
@@ -73,6 +76,7 @@ class StudentController(http.Controller):
             return Response(json.dumps({'message':'student deleted'}),content_type='application/json',status=200)
         except Exception as e:
             return Response(str(e),content_type='application/json',status=400)
+    # update the data from the database
     @http.route('/updateStudent/<int:student_id>',type='http',auth='public',method=['PUT'],csrf=False)
     def Update_student(self,student_id,**kwargs):
          try:
